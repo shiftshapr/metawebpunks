@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a song | Metaweb Punks</title>
+  <meta name="description" content="Ask the Metaweb Punks to write a song about something happening now.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/songs/songs.css">
+  <style>
+    [hidden] { display: none !important; }
+    .req { display: grid; gap: 1.5rem; }
+    @media (min-width: 960px) { .req { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } .req-side { position: sticky; top: 5rem; } }
+    fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem 1.2rem; margin: 0 0 1rem; background: rgba(20, 10, 31, .7); }
+    legend { font-family: var(--display); font-size: 1.1rem; padding: 0 .4rem; }
+    .f { display: grid; gap: .35rem; margin: .8rem 0 0; }
+    .f:first-of-type { margin-top: .2rem; }
+    .f label, .f .lbl { font-weight: 600; font-size: .95rem; }
+    .hint { color: var(--muted); font-size: .84rem; margin: 0; }
+    .req input[type=text], .req input[type=url], .req input[type=email], .req textarea, .req select {
+      font: inherit; color: var(--ink); background: rgba(0, 0, 0, .35); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; width: 100%; }
+    .req textarea { min-height: 4.5rem; resize: vertical; }
+    .req input:focus, .req textarea:focus, .req select:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .chip span { display: inline-block; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--line); font-size: .88rem; color: var(--muted); user-select: none; }
+    .chip input:checked + span { background: var(--orange-soft); border-color: var(--orange); color: var(--ink); }
+    .chip input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .chip input:disabled + span { opacity: .4; }
+    .weights { display: grid; gap: .6rem; margin-top: .8rem; }
+    .weight { display: grid; grid-template-columns: 9rem 1fr 3.2rem; gap: .7rem; align-items: center; font-size: .9rem; }
+    .weight input[type=range] { accent-color: var(--orange); width: 100%; }
+    .weight output { text-align: right; font-variant-numeric: tabular-nums; color: var(--orange); font-weight: 600; }
+    .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: .3rem; background: rgba(255,255,255,.06); }
+    .bar i { display: block; height: 100%; }
+    .toggle { display: flex; gap: .55rem; align-items: center; font-size: .92rem; margin-top: .7rem; }
+    .toggle input { accent-color: var(--orange); width: 1.05rem; height: 1.05rem; }
+    .row2 { display: grid; gap: .8rem; }
+    @media (min-width: 640px) { .row2 { grid-template-columns: 1fr 1fr; } }
+    .brief { white-space: pre-wrap; font-size: .85rem; line-height: 1.5; background: rgba(0, 0, 0, .4); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 0 0 .8rem; max-height: 26rem; overflow: auto; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .err { color: #ffb38a; font-size: .88rem; min-height: 1.2em; margin: .5rem 0 0; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">MP</span><span>Metaweb Punks</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="/#listen">Listen</a>
+      <a href="/songs/">Daily songs</a>
+      <a href="/request/">Request a song</a>
+      <a href="/#collection">Collection</a>
+      <a href="/#overweb">Overweb</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="pad-hero">
+      <div class="section-inner">
+        <p class="pad-kicker">Request a song</p>
+        <h1>Give us something to shout about</h1>
+        <p class="pad-pitch">Tell us what's happening and what you want the world to hear. We write a new song every day, hook first: joyful, defiant, never mournful. Pick the sound, and we'll take it from there.</p>
+      </div>
+    </section>
+    <section class="pad-section"><div class="section-inner req">
+      <form id="req" novalidate>
+        <fieldset>
+          <legend>1 · The subject</legend>
+          <div class="f">
+            <label for="topic">Topic <span aria-hidden="true">*</span></label>
+            <input type="text" id="topic" name="topic" maxlength="160" required placeholder="e.g. My town voted to keep the library open late">
+            <p class="hint">One line. Something new or happening now works best.</p>
+          </div>
+          <div class="f">
+            <label for="source">Link about it (optional)</label>
+            <input type="url" id="source" name="source" placeholder="https://">
+          </div>
+          <div class="f">
+            <label for="stance">What should the song make sound inevitable?</label>
+            <input type="text" id="stance" name="stance" maxlength="160" placeholder="e.g. Open doors, late lights, everyone welcome">
+            <p class="hint">The hopeful side you want people to sing along to.</p>
+          </div>
+          <div class="f">
+            <label for="hook">Hook or title idea (optional)</label>
+            <input type="text" id="hook" name="hook" maxlength="60" placeholder="2 to 6 words people can shout back">
+          </div>
+          <div class="f">
+            <label for="story">People, places or objects to put in the story (optional)</label>
+            <textarea id="story" name="story" maxlength="600" placeholder="e.g. a librarian with a key ring, kids doing homework at 9pm"></textarea>
+            <p class="hint">Use invented or public names only. No private people without their OK.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2 · The sound</legend>
+          <div class="f">
+            <span class="lbl" id="genre-lbl">Genres: pick 1 to 3</span>
+            <div class="chips" id="genres" role="group" aria-labelledby="genre-lbl"></div>
+            <div class="f" id="other-genre-wrap" hidden>
+              <label for="other-genre">Other genre</label>
+              <input type="text" id="other-genre" maxlength="40" placeholder="e.g. highlife">
+            </div>
+            <label class="toggle"><input type="checkbox" id="use-weights"> Set the mix with sliders</label>
+            <div class="weights" id="weights" hidden></div>
+            <div class="bar" id="bar" hidden aria-hidden="true"></div>
+            <p class="hint" id="weights-hint" hidden>Weights are shares of the mix; they always add up to 100%.</p>
+          </div>
+          <div class="f">
+            <span class="lbl" id="mood-lbl">Mood (any)</span>
+            <div class="chips" id="moods" role="group" aria-labelledby="mood-lbl"></div>
+          </div>
+          <div class="row2">
+            <div class="f">
+              <label for="voice">Lead voice</label>
+              <select id="voice">
+                <option>Band's choice</option><option>Male lead</option><option>Female lead</option><option>Duet</option><option>Group / crew</option><option>Instrumental (no vocals)</option>
+              </select>
+            </div>
+            <div class="f">
+              <label for="tempo">Tempo</label>
+              <select id="tempo">
+                <option>Band's choice</option><option>Slow burn</option><option>Mid-tempo groove</option><option>Fast and loud</option>
+              </select>
+            </div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="crowd" checked> Crowd call-and-response on the hook</label>
+          <div class="row2">
+            <div class="f">
+              <label for="lang">Language(s)</label>
+              <input type="text" id="lang" maxlength="60" value="English">
+            </div>
+            <div class="f">
+              <label for="avoid">Avoid (optional)</label>
+              <input type="text" id="avoid" maxlength="160" placeholder="e.g. no swearing, no sirens">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3 · About you (optional)</legend>
+          <div class="row2">
+            <div class="f">
+              <label for="name">Name or handle</label>
+              <input type="text" id="name" maxlength="60">
+            </div>
+            <div class="f">
+              <label for="email">Email, to hear when it's out</label>
+              <input type="email" id="email" maxlength="120">
+            </div>
+          </div>
+          <div class="f">
+            <label for="for">Dedication or occasion</label>
+            <input type="text" id="for" maxlength="120" placeholder="e.g. for the night-shift crew at St. Mary's">
+          </div>
+          <label class="toggle"><input type="checkbox" id="credit" checked> Credit me as the person who asked</label>
+          <label class="toggle"><input type="checkbox" id="ok" required> I'm fine with the song being public and used in videos, and I'm not asking for lyrics from someone else's song.</label>
+        </fieldset>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <aside class="req-side">
+        <div class="card">
+          <h3>Your request</h3>
+          <p class="hint">This is the brief the band works from. Sending opens your email app with it filled in.</p>
+          <pre class="brief" id="brief" aria-live="polite"></pre>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" id="send">Send request</button>
+            <button class="copy-btn" type="button" id="copy">Copy</button>
+          </div>
+          <p class="hint" style="margin-top:.8rem">Requests are read by a person. We can't promise every one becomes a song, and we pick topics the band can take a clear, hopeful stand on.</p>
+        </div>
+      </aside>
+    </div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; Metaweb Punks. Contact: <a href="mailto:contact@metapunks.com">contact@metapunks.com</a></p>
+      <div class="footer-links">
+        <a href="https://x.com/metawebpunks" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://theoverweb.org">Overweb</a>
+        <a href="https://webfour.foundation">Webfour</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/site.js"></script>
+  <script>
+  (function () {
+    var TO = 'contact@metapunks.com';
+    var GENRES = ['Country hip hop', 'Go-go', 'Gospel', 'Soul', 'Funk', 'Roots rock', 'Hard rock', 'Punk', '2-tone ska', 'Reggae',
+      'Dancehall', 'Drill', 'Trap', 'Boom bap', 'Afrobeats', 'Amapiano', 'Mbaqanga', 'Highlife', 'Dabke', 'Cuban son', 'Salsa',
+      'Cumbia', 'Bluegrass', 'Folk', 'House', 'Drum & bass', 'Synthwave', 'Other'];
+    var MOODS = ['Joyful', 'Defiant', 'Hopeful', 'Playful', 'Fierce', 'Tender', 'Triumphant', 'Funny'];
+    var COLORS = ['#fa7500', '#8b6fd4', '#f2c230'];
+    var MAX = 3;
+    var $ = function (id) { return document.getElementById(id); };
+    function chips(el, items, name) {
+      items.forEach(function (g) {
+        var l = document.createElement('label'); l.className = 'chip';
+        l.innerHTML = '<input type="checkbox" name="' + name + '"><span></span>';
+        l.querySelector('input').value = g; l.querySelector('span').textContent = g;
+        el.appendChild(l);
+      });
+    }
+    chips($('genres'), GENRES, 'genre'); chips($('moods'), MOODS, 'mood');
+    var weights = {};
+    function picked(name) { return Array.prototype.filter.call(document.querySelectorAll('input[name=' + name + ']'), function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+    function genreList() {
+      return picked('genre').map(function (g) { return g === 'Other' ? ($('other-genre').value.trim() || 'Other') : g; });
+    }
+    function shares() {
+      var gs = genreList(), use = $('use-weights').checked && gs.length > 1;
+      var raw = gs.map(function (g) { return use ? (weights[g] != null ? weights[g] : 50) : 1; });
+      var sum = raw.reduce(function (a, b) { return a + b; }, 0) || 1;
+      var pct = raw.map(function (r) { return Math.round(r * 100 / sum); });
+      if (pct.length) pct[0] += 100 - pct.reduce(function (a, b) { return a + b; }, 0);
+      return gs.map(function (g, i) { return { genre: g, pct: use ? pct[i] : null }; });
+    }
+    function drawWeights() {
+      var gs = genreList(), use = $('use-weights').checked && gs.length > 1;
+      var box = $('weights'); box.hidden = !use; $('bar').hidden = !use; $('weights-hint').hidden = !use;
+      box.innerHTML = '';
+      if (!use) return;
+      gs.forEach(function (g, i) {
+        if (weights[g] == null) weights[g] = 50;
+        var row = document.createElement('div'); row.className = 'weight';
+        var id = 'w' + i;
+        row.innerHTML = '<label for="' + id + '"></label><input type="range" min="5" max="100" step="5" id="' + id + '"><output for="' + id + '"></output>';
+        row.querySelector('label').textContent = g;
+        var r = row.querySelector('input'); r.value = weights[g];
+        r.addEventListener('input', function () { weights[g] = +r.value; update(); });
+        box.appendChild(row);
+      });
+    }
+    function update() {
+      var s = shares();
+      document.querySelectorAll('#weights .weight').forEach(function (row, i) { if (s[i]) row.querySelector('output').textContent = s[i].pct + '%'; });
+      var bar = $('bar'); bar.innerHTML = '';
+      s.forEach(function (x, i) { if (x.pct) { var b = document.createElement('i'); b.style.width = x.pct + '%'; b.style.background = COLORS[i % 3]; bar.appendChild(b); } });
+      var n = picked('genre').length;
+      document.querySelectorAll('input[name=genre]').forEach(function (i) { i.disabled = !i.checked && n >= MAX; });
+      $('other-genre-wrap').hidden = picked('genre').indexOf('Other') < 0;
+      $('brief').textContent = brief();
+    }
+    function v(id) { return $(id).value.trim(); }
+    function brief() {
+      var s = shares(), lines = [];
+      lines.push('SONG REQUEST');
+      lines.push('Topic: ' + (v('topic') || '(not set)'));
+      if (v('source')) lines.push('Source: ' + v('source'));
+      if (v('stance')) lines.push('Make inevitable: ' + v('stance'));
+      if (v('hook')) lines.push('Hook idea: ' + v('hook'));
+      if (v('story')) lines.push('Story details: ' + v('story'));
+      lines.push('Genres: ' + (s.length ? s.map(function (x) { return x.pct != null ? x.genre + ' ' + x.pct + '%' : x.genre; }).join(', ') : "band's choice"));
+      var m = picked('mood'); lines.push('Mood: ' + (m.length ? m.join(', ') : "band's choice"));
+      lines.push('Voice: ' + $('voice').value + (($('crowd').checked && $('voice').value.indexOf('Instrumental') < 0) ? ', crowd call-and-response on the hook' : ''));
+      lines.push('Tempo: ' + $('tempo').value);
+      lines.push('Language: ' + (v('lang') || 'English'));
+      if (v('avoid')) lines.push('Avoid: ' + v('avoid'));
+      if (v('for')) lines.push('For: ' + v('for'));
+      if (v('name')) lines.push('Requested by: ' + v('name') + ($('credit').checked ? ' (credit OK)' : ' (no credit)'));
+      if (v('email')) lines.push('Notify: ' + v('email'));
+      lines.push('Public use OK: ' + ($('ok').checked ? 'yes' : 'not yet confirmed'));
+      return lines.join('\n');
+    }
+    function payload() {
+      return { version: 1, topic: v('topic'), source: v('source') || null, stance: v('stance') || null, hook: v('hook') || null,
+        story: v('story') || null, genres: shares(), moods: picked('mood'), voice: $('voice').value, crowd: $('crowd').checked,
+        tempo: $('tempo').value, language: v('lang') || 'English', avoid: v('avoid') || null, for: v('for') || null,
+        name: v('name') || null, credit: $('credit').checked, email: v('email') || null, public_ok: $('ok').checked };
+    }
+    function check() {
+      if (!v('topic')) { $('err').textContent = 'Add a topic first.'; $('topic').focus(); return false; }
+      if (!$('ok').checked) { $('err').textContent = 'Please tick the box about public use.'; $('ok').focus(); return false; }
+      $('err').textContent = ''; return true;
+    }
+    $('req').addEventListener('input', function (e) { if (e.target.name === 'genre' || e.target.id === 'use-weights' || e.target.id === 'other-genre') drawWeights(); update(); });
+    $('req').addEventListener('change', function (e) { if (e.target.name === 'genre' || e.target.id === 'use-weights') drawWeights(); update(); });
+    $('send').addEventListener('click', function () {
+      if (!check()) return;
+      var body = brief() + '\n\n---\n' + JSON.stringify(payload());
+      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Song request: ' + v('topic')) + '&body=' + encodeURIComponent(body);
+    });
+    $('copy').addEventListener('click', function () {
+      var b = $('copy'); navigator.clipboard.writeText(brief() + '\n\n---\n' + JSON.stringify(payload())).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
