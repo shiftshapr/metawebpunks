@@ -4,7 +4,7 @@ import type { SupportTicket } from '@/lib/support-store';
 
 /** Where new-ticket alerts go. MWP_SUPPORT_ALERT_EMAIL, comma-separated for several. */
 export function alertRecipients(): string[] {
-  return String(process.env.MWP_SUPPORT_ALERT_EMAIL || 'info@bridgit.io')
+  return String(process.env.MWP_SUPPORT_ALERT_EMAIL || 'contact@metawebpunks.xyz')
     .split(',')
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
