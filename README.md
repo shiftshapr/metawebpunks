@@ -1,6 +1,23 @@
 # metawebpunks.xyz
 
-Static site served at https://metawebpunks.xyz (nginx serves these files as they are; no build step).
+The Metaweb Punks site, on the estate stack (the same pattern as desirableproperties.org): a small Next.js app.
 
-Imported on 2026-10-11 from the live staging copy on canopi-dev (`/var/www/staging/metawebpunks.xyz`), which had no repository before.
-Left out: editor backups (`*.bak*`) and server leftovers (pid, shell scripts, nginx files, DNS notes).
+- **The public site is plain HTML** in `public/` (home, `/songs/` daily song pads, `/request/`), served as is.
+  `skills/song-make/build_pads.py` in shiftshapr/music writes the pads into `public/songs/`.
+- **The app** (`src/`) adds sign-in (Web3Auth through Gov Hub), `/admin/`, support tickets (song requests
+  arrive as tickets), new-song emails (broadcast) and beta flags.
+
+| Branch | Box | Address | PM2 process | Port |
+|---|---|---|---|---|
+| `staging` | #2 | https://staging.metawebpunks.xyz | `metawebpunks-staging` | 3032 |
+| `main` | #1 | https://metawebpunks.xyz | `metawebpunks` | 3031 |
+
+Setup, environment, deploys and the Hermes API: [docs/ESTATE.md](docs/ESTATE.md).
+
+```bash
+npm ci
+npm run dev        # http://localhost:3000 (static pages work without a database)
+npm test
+```
+
+Every change under `src/` or `public/` needs an entry in `changelog.json` (estate-changelog/v1, checked in CI).

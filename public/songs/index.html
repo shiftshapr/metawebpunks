@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily songs | Metaweb Punks</title>
+  <meta name="description" content="A new Metaweb Punks song every day.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/songs/songs.css">
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">MP</span><span>Metaweb Punks</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="/#listen">Listen</a>
+      <a href="/songs/">Daily songs</a>
+      <a href="/request/">Request a song</a>
+      <a href="/#collection">Collection</a>
+      <a href="/#overweb">Overweb</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="pad-hero">
+      <div class="section-inner">
+        <p class="pad-kicker">Daily songs</p>
+        <h1>A new Metaweb Punks song every day</h1>
+        <p class="pad-pitch">Each song starts from something happening this week. Listen, read why it was made and how it sounds the way it does, and copy every prompt behind it. Got a subject? <a href="/request/">Request a song</a>.</p>
+      </div>
+    </section>
+    <section class="pad-section"><div class="section-inner">
+      <ul class="song-list"><li><a class="card song-card" style="--p1: #D9A441; --p3: #3A1840; --accent: #F2C230" href="/songs/2026-12-12_ask-me-first/"><img class="thumb" src="/songs/2026-12-12_ask-me-first/cover.jpg" alt="" loading="lazy"><div><span class="date">2026-12-12</span><h3>Ask Me First</h3><p>A grandmother&#x27;s recipe tin and a night nurse&#x27;s voice notes turn &quot;ask before you train on me&quot; into a go-go block-party chant.</p></div></a></li></ul>
+    </div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; Metaweb Punks. A new song every day, made with ChatGPT, Claude and Suno.</p>
+      <div class="footer-links">
+        <a href="https://x.com/metawebpunks" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://theoverweb.org">Overweb</a>
+        <a href="https://webfour.foundation">Webfour</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/site.js"></script>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var src = document.getElementById(b.getAttribute('data-copy'));
+        navigator.clipboard.writeText(src.innerText).then(function () {
+          var t = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = t; }, 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
