@@ -158,6 +158,8 @@
             <input type="text" id="for" maxlength="120" placeholder="e.g. for the night-shift crew at St. Mary's">
           </div>
           <label class="toggle"><input type="checkbox" id="credit" checked> Credit me as the person who asked</label>
+          <label class="toggle" id="subscribe-wrap" hidden><input type="checkbox" id="subscribe"> Also email me every new daily song (we'll ask you to confirm)</label>
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
           <label class="toggle"><input type="checkbox" id="ok" required> I'm fine with the song being public and used in videos, and I'm not asking for lyrics from someone else's song.</label>
         </fieldset>
         <p class="err" id="err" role="alert"></p>
@@ -166,12 +168,13 @@
       <aside class="req-side">
         <div class="card">
           <h3>Your request</h3>
-          <p class="hint">This is the brief the band works from. Sending opens your email app with it filled in.</p>
+          <p class="hint" id="send-hint">This is the brief the band works from. Sending opens your email app with it filled in.</p>
           <pre class="brief" id="brief" aria-live="polite"></pre>
           <div class="actions">
             <button class="btn btn-primary" type="button" id="send">Send request</button>
             <button class="copy-btn" type="button" id="copy">Copy</button>
           </div>
+          <p class="hint" id="sent" role="status" hidden></p>
           <p class="hint" style="margin-top:.8rem">Requests are read by a person. We can't promise every one becomes a song, and we pick topics the band can take a clear, hopeful stand on.</p>
         </div>
       </aside>
@@ -280,10 +283,40 @@
     }
     $('req').addEventListener('input', function (e) { if (e.target.name === 'genre' || e.target.id === 'use-weights' || e.target.id === 'other-genre') drawWeights(); update(); });
     $('req').addEventListener('change', function (e) { if (e.target.name === 'genre' || e.target.id === 'use-weights') drawWeights(); update(); });
-    $('send').addEventListener('click', function () {
-      if (!check()) return;
+    // When the site's ticket API is on (beta flag song_requests), Send files a ticket the band
+    // sees in /admin/. Otherwise, or if the API can't take it, Send opens an email as before.
+    var FLAGS = {};
+    fetch('/api/flags/', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+      FLAGS = (d && d.flags) || {};
+      if (FLAGS.song_requests) $('send-hint').textContent = 'This is the brief the band works from. Sending files it straight to the band.';
+      $('subscribe-wrap').hidden = !(FLAGS.song_requests && FLAGS.song_signup);
+    }).catch(function () {});
+    function mailFallback() {
       var body = brief() + '\n\n---\n' + JSON.stringify(payload());
       location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Song request: ' + v('topic')) + '&body=' + encodeURIComponent(body);
+    }
+    function sent(text) { var el = $('sent'); el.textContent = text; el.hidden = false; }
+    $('send').addEventListener('click', function () {
+      if (!check()) return;
+      if (!FLAGS.song_requests) { mailFallback(); return; }
+      if ($('subscribe').checked && !v('email')) { $('err').textContent = 'Add your email to get new songs.'; $('email').focus(); return; }
+      var btn = $('send'); btn.disabled = true; btn.textContent = 'Sending…';
+      var data = payload(); data.subscribe = $('subscribe').checked; data.website = $('website').value;
+      fetch('/api/support/song-request/', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, d: d }; }); })
+        .then(function (x) {
+          btn.disabled = false; btn.textContent = 'Send request';
+          if (x.d.ok) {
+            sent('Got it, thank you. ' + (v('email') ? "We'll email you if it becomes a song." : 'Check the daily songs page to see if it becomes one.') +
+              (x.d.signup === 'confirm_sent' ? ' We also sent a link to confirm new-song emails.' : ''));
+            btn.textContent = 'Sent'; btn.disabled = true;
+          } else if (x.d.fallback === 'email' || x.status >= 500) {
+            mailFallback();
+          } else {
+            $('err').textContent = x.d.message || 'Could not send. Try again in a minute.';
+          }
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = 'Send request'; mailFallback(); });
     });
     $('copy').addEventListener('click', function () {
       var b = $('copy'); navigator.clipboard.writeText(brief() + '\n\n---\n' + JSON.stringify(payload())).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
