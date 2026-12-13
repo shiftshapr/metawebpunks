@@ -3,7 +3,26 @@
   "project": "metawebpunks",
   "site": "metawebpunks.xyz",
   "entries": [
-    {"id": "estate-stack-2026-12-13", "date": "2026-12-13", "status": "open", "title": "metawebpunks.xyz runs on the estate stack", "summary": "The site now runs as a small Next.js app like desirableproperties.org, with the same pages as before. Song requests from Request a song go straight to the band as tickets (no sign-in needed, an email is optional), there is a Support page, and fans can sign up for an email when a new daily song is out (they confirm by email and can unsubscribe in one click). Admins sign in with Google or email and work from /admin/: tickets and song requests, new-song emails, admins and beta features. New features start on staging and reach metawebpunks.xyz when released."},
-    {"id": "daily-song-pads-2026-12-12", "date": "2026-12-12", "status": "open", "title": "Daily song pads and Request a song", "summary": "Each daily song has its own page under /songs/ with the story behind it and every prompt used to make it, and /request/ lets anyone ask for a song."}
+    {
+      "id": "alerts-contact-2026-12-13",
+      "date": "2026-12-13",
+      "status": "open",
+      "title": "New tickets and song requests are announced to contact@metawebpunks.xyz",
+      "summary": "The email that says a new support ticket or song request has arrived now goes to contact@metawebpunks.xyz by default."
+    },
+    {
+      "id": "estate-stack-2026-12-13",
+      "date": "2026-12-13",
+      "status": "open",
+      "title": "metawebpunks.xyz runs on the estate stack",
+      "summary": "The site now runs as a small Next.js app like desirableproperties.org, with the same pages as before. Song requests from Request a song go straight to the band as tickets (no sign-in needed, an email is optional), there is a Support page, and fans can sign up for an email when a new daily song is out (they confirm by email and can unsubscribe in one click). Admins sign in with Google or email and work from /admin/: tickets and song requests, new-song emails, admins and beta features. New features start on staging and reach metawebpunks.xyz when released."
+    },
+    {
+      "id": "daily-song-pads-2026-12-12",
+      "date": "2026-12-12",
+      "status": "open",
+      "title": "Daily song pads and Request a song",
+      "summary": "Each daily song has its own page under /songs/ with the story behind it and every prompt used to make it, and /request/ lets anyone ask for a song."
+    }
   ]
 }
