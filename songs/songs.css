@@ -38,3 +38,21 @@ details.prompt .prose { font-size: .92rem; }
 .song-list .date { font-size: .8rem; color: var(--orange); letter-spacing: .1em; text-transform: uppercase; }
 .song-list h3 { font-family: var(--display); margin: .25rem 0 .35rem; }
 .song-list p { margin: 0; color: var(--muted); }
+
+/* Per-song theme: --p1..--p3 and --accent are set on each pad from song.json theme */
+.pad-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--p3, #0a0612); }
+.pad-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(32px) saturate(1.3) brightness(.5); transform: scale(1.2); }
+.pad-bg::after { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(ellipse 70% 45% at 12% 0%, color-mix(in srgb, var(--p1) 38%, transparent), transparent 62%),
+  radial-gradient(ellipse 55% 45% at 92% 28%, color-mix(in srgb, var(--p2) 24%, transparent), transparent 60%),
+  linear-gradient(180deg, color-mix(in srgb, var(--p3) 55%, rgba(8, 5, 12, .55)) 0%, rgba(8, 5, 12, .84) 50%, rgba(8, 5, 12, .93) 100%); }
+.pad-themed .pad-kicker, .pad-themed main a, .pad-themed details.prompt summary::after { color: var(--accent); }
+.pad-themed .pad-hero h1 { text-shadow: 0 2px 24px rgba(0, 0, 0, .5); }
+.pad-themed .card, .pad-themed details.prompt, .pad-themed .pad-player { background: rgba(10, 6, 16, .72); border-color: color-mix(in srgb, var(--p1) 40%, transparent); backdrop-filter: blur(6px); }
+.pad-themed .pad-meta li { border-color: color-mix(in srgb, var(--p1) 45%, transparent); background: rgba(10, 6, 16, .5); color: var(--ink); }
+.pad-themed .copy-btn { background: color-mix(in srgb, var(--p1) 22%, transparent); border-color: color-mix(in srgb, var(--p1) 55%, transparent); }
+.pad-themed section { border-top-color: color-mix(in srgb, var(--p1) 18%, transparent); }
+.song-card { display: flex !important; gap: 1rem; align-items: center; border-left: 4px solid var(--p1) !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--p3) 70%, rgba(10, 6, 16, .8)), rgba(10, 6, 16, .75)) !important; }
+.song-card .thumb { width: 88px; height: 88px; object-fit: cover; border-radius: 10px; flex: none; }
+.song-list .song-card .date { color: var(--accent); }
