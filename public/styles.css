@@ -69,26 +69,27 @@ a:hover {
   backdrop-filter: blur(10px);
 }
 
+/* The logo is drawn here, so every page (and each new song pad) gets it from the same
+   .brand markup. The link keeps its text for screen readers. */
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--ink);
-  font-family: var(--display);
-  font-weight: 600;
+  display: block;
+  flex: none;
+  width: 157px;
+  height: 44px;
+  overflow: hidden;
+  background: url("/assets/brand/logo.svg") left center / contain no-repeat;
   text-decoration: none;
-  letter-spacing: 0.04em;
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--purple), var(--orange));
-  display: grid;
-  place-items: center;
-  font-size: 0.75rem;
-  font-weight: 700;
+  display: none;
+}
+
+.brand span:not(.brand-mark) {
+  display: block;
+  text-indent: 100%;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .site-nav {
