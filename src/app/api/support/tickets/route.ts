@@ -10,7 +10,7 @@ const MESSAGES: Record<string, string> = {
   invalid_urgency: 'Choose how urgent it is.',
   subject_required: 'Add a subject.',
   body_required: 'Add a message.',
-  database_unavailable: 'Support is not available right now. Email contact@metawebpunks.xyz instead.',
+  database_unavailable: 'Support is not available right now. Email contact@metawebpunks.com instead.',
 };
 
 /** The signed-in visitor's own tickets. */

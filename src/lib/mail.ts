@@ -2,7 +2,7 @@
 export type MailResult = { ok: true; id?: string } | { ok: false; error: string; detail?: unknown };
 
 export function mailFrom(): string {
-  return String(process.env.MWP_MAIL_FROM || 'Metaweb Punks <songs@metawebpunks.xyz>').trim();
+  return String(process.env.MWP_MAIL_FROM || 'Metaweb Punks <songs@metawebpunks.com>').trim();
 }
 
 export function mailConfigured(): boolean {

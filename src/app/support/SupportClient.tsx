@@ -38,7 +38,7 @@ export function SupportClient() {
       setMsg({ text: 'Sent. We emailed you a copy and will reply soon.' });
       setForm((f) => ({ ...f, subject: '', body: '' }));
       if (d.ticket) setMine((m) => [d.ticket, ...m]);
-    } else setMsg({ text: d.message || 'Could not send. Email contact@metawebpunks.xyz instead.', err: true });
+    } else setMsg({ text: d.message || 'Could not send. Email contact@metawebpunks.com instead.', err: true });
   };
 
   return (
