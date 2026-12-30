@@ -77,8 +77,14 @@ a:hover {
   width: 157px;
   height: 44px;
   overflow: hidden;
-  background: url("/assets/brand/logo.svg") left center / contain no-repeat;
+  background: url("/assets/brand/logo-animated.svg") left center / contain no-repeat;
   text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand {
+    background-image: url("/assets/brand/logo.svg");
+  }
 }
 
 .brand-mark {
