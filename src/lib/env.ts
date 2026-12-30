@@ -11,8 +11,8 @@ export function mwpEnv(): MwpEnv {
 export function publicBase(): string {
   const explicit = String(process.env.MWP_PUBLIC_BASE || '').trim();
   if (explicit) return explicit.replace(/\/$/, '');
-  if (mwpEnv() === 'staging') return 'https://staging.metawebpunks.xyz';
-  if (mwpEnv() === 'prod') return 'https://metawebpunks.xyz';
+  if (mwpEnv() === 'staging') return 'https://staging.metawebpunks.com';
+  if (mwpEnv() === 'prod') return 'https://metawebpunks.com';
   return 'http://localhost:3000';
 }
 

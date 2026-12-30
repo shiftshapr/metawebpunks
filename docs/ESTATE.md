@@ -1,4 +1,4 @@
-# metawebpunks.xyz on the estate stack
+# metawebpunks.com on the estate stack
 
 Modeled on desirableproperties.org (`shiftshapr/desirable-properties`, `challenge-site/`), taking only its
 generic parts: sign-in, admin allowlist, support, broadcast with unsubscribe, beta flags, staging/main.
@@ -16,17 +16,17 @@ Left out on purpose: site messages (not needed here, Daveed 13 Dec 2026), DP's l
 | Broadcast | Admin → Broadcast, `src/lib/broadcast.ts` | Audience: confirmed `mwp_subscriber` rows (double opt-in from the songs pages or the request form). Test send, then type SEND. One-click unsubscribe (link + `List-Unsubscribe` header). |
 | Beta flags | `src/lib/flags.ts` | On in staging, off in prod. `MWP_FLAG_<NAME>=on|off` on a box overrides. On staging only, `?preview=<name>|all|off` on any page sets it for your browser. |
 
-Flags today: `song_requests`, `song_signup`, `support_page`. To release one on metawebpunks.xyz, add
+Flags today: `song_requests`, `song_signup`, `support_page`. To release one on metawebpunks.com, add
 `MWP_FLAG_<NAME>=on` to box #1's `.env.local` and redeploy (or remove the flag from the code).
 
 ## One-time setup per box
 
 1. **Postgres**: a database and user `metawebpunks` (tables are created on first request).
 2. **`.env.local`** in the checkout, from `.env.example`. A different `AUTH_SESSION_SECRET` per box.
-3. **Web3Auth dashboard**: add `https://metawebpunks.xyz` to the production devnet project's allowed origins, and
-   `https://staging.metawebpunks.xyz` to the staging project's (client IDs are in `ecosystem*.config.js`; they are the
+3. **Web3Auth dashboard**: add `https://metawebpunks.com` to the production devnet project's allowed origins, and
+   `https://staging.metawebpunks.com` to the staging project's (client IDs are in `ecosystem*.config.js`; they are the
    estate's existing ones, so Gov Hub already accepts their tokens).
-4. **Resend**: verify `metawebpunks.xyz` as a sending domain (adds DNS records in Cloudflare), put the key in `RESEND_API_KEY`.
+4. **Resend**: verify `metawebpunks.com` as a sending domain (adds DNS records in Cloudflare), put the key in `RESEND_API_KEY`.
    Without it the site works but sends no email, and Broadcast refuses to send.
 5. **nginx**: proxy the host to the PM2 port (`deploy/nginx-metawebpunks.conf`) instead of serving files from disk.
 6. **Pull-deploy**: switch the repo's job on each box from syncing files to running

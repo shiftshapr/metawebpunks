@@ -10,9 +10,9 @@ export function proxy(request: NextRequest) {
   const host = (request.headers.get('host') || '').split(':')[0];
   const { pathname, searchParams } = request.nextUrl;
 
-  if (host === 'www.metawebpunks.xyz') {
+  if (host === 'www.metawebpunks.com') {
     const proto = request.headers.get('x-forwarded-proto') || 'https';
-    return NextResponse.redirect(`${proto}://metawebpunks.xyz${pathname}${request.nextUrl.search}`, 301);
+    return NextResponse.redirect(`${proto}://metawebpunks.com${pathname}${request.nextUrl.search}`, 301);
   }
 
   if (PROTECTED_API_PREFIXES.some((p) => pathname.startsWith(p))) {

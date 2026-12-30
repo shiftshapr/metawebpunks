@@ -4,7 +4,7 @@ import type { SupportTicket } from '@/lib/support-store';
 
 /** Where new-ticket alerts go. MWP_SUPPORT_ALERT_EMAIL, comma-separated for several. */
 export function alertRecipients(): string[] {
-  return String(process.env.MWP_SUPPORT_ALERT_EMAIL || 'info@bridgit.io')
+  return String(process.env.MWP_SUPPORT_ALERT_EMAIL || 'howdy@metawebpunks.com')
     .split(',')
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
@@ -20,7 +20,7 @@ const SHELL = (inner: string) =>
 export async function sendTicketAlert(ticket: SupportTicket) {
   const base = publicBase();
   const html = SHELL(`
-    <h2>New ${escapeHtml(label(ticket.category))} on metawebpunks.xyz</h2>
+    <h2>New ${escapeHtml(label(ticket.category))} on metawebpunks.com</h2>
     <p><strong>From:</strong> ${escapeHtml(ticket.handle || ticket.email || 'anonymous')}${ticket.userId ? ' (signed in)' : ''}</p>
     <p><strong>Open in admin:</strong> <a href="${base}/admin/?tab=support&amp;ticket=${ticket.id}">${base}/admin/</a></p>
     <hr /><pre style="white-space:pre-wrap;font-family:system-ui,sans-serif">${escapeHtml(ticket.body)}</pre>`);
