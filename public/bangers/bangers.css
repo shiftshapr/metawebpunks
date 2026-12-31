@@ -1,4 +1,4 @@
-/* Anthems page: extends /home.css. The set list is pasted on the painted wall. */
+/* Bangers page: extends /home.css. The set list is pasted on the painted wall. */
 .album { background: var(--specks), var(--turq); padding: 200px 0 11rem; }
 .album-grid { display: grid; grid-template-columns: 38fr 62fr; gap: 0 5rem; align-items: start; }
 .album .record { margin: 1.5rem 0 0; width: 92%; }

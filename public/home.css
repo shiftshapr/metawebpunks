@@ -1,4 +1,4 @@
-/* Home, anthems and daily songs pages. Everything here is taken from the Running w/Bulls cover: its sunset colors, the
+/* Home, bangers and daily songs pages. Everything here is taken from the Running w/Bulls cover: its sunset colors, the
    squeezed title lettering, marigolds, the fence, and the band itself cut out with scissors.
    Uneven sizes, tilts, torn edges and off-register ink are deliberate. */
 
@@ -174,7 +174,7 @@ h1 span:nth-child(4) { transform: rotate(.8deg); margin-left: .22em; }
 .form-grid .btn { justify-self: start; margin: .4rem 0 0 -.4rem; }
 .form-note { font-size: 1.05rem; margin-top: .7rem; }
 
-/* ---- anthems, a fair poster pasted on a painted wall ---- */
+/* ---- bangers, a fair poster pasted on a painted wall ---- */
 #tracks { background: var(--specks), var(--turq); padding: 7.4rem 0 10rem; }
 #tracks::before { background-image: url(/assets/home/edge-turq.svg); }
 .tracks { display: grid; grid-template-columns: 58fr 42fr; }

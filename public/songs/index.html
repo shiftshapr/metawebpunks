@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daily songs | Metaweb Punks</title>
+  <title>Daily Bangers | Metaweb Punks</title>
   <meta name="description" content="A new Metaweb Punks song every day. Play today&#x27;s, or search every song so far.">
   <meta name="theme-color" content="#2c1146">
   <link rel="preload" href="/assets/home/toro-wood.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,10 +18,10 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       <a href="/#listen">Listen</a>
-      <a href="/songs/" aria-current="page">Daily songs</a>
+      <a href="/songs/" aria-current="page">Daily Bangers</a>
       <a href="/request/">Request a song</a>
       <a href="/#collection">Collection</a>
-      <a href="/anthems/">Anthems</a>
+      <a href="/bangers/">Album Bangers</a>
       <a href="/#overweb">Overweb</a>
     </nav>
   </header>
@@ -33,7 +33,7 @@
           <span class="sleeve"><img src="/songs/2026-12-30_dont-lock-the-park/cover.jpg" alt=""></span>
         </a>
         <div class="feature-words">
-          <p class="flag"><span id="when" data-date="2026-12-30">Latest song</span> · Wednesday, December 30</p>
+          <p class="flag"><span id="when" data-date="2026-12-30">Latest Daily Banger</span> · Wednesday, December 30</p>
           <h1>Don&#x27;t Lock the Park</h1>
           <p class="lead">A worried man from the council padlocks the park over one rusty swing and asks everyone for papers, until eighty-one-year-old Miss Winnie pulls a wrench out of her church bag: rocksteady, country hip hop and jump-rope chants for a better internet, not a smaller one.</p>
           <div class="cta-row"><a class="btn btn-ink" href="/songs/2026-12-30_dont-lock-the-park/">Play it</a><a class="btn btn-paper" href="/request/">Request a song</a></div>
@@ -43,7 +43,7 @@
     <section class="all-songs">
       <div class="wrap">
         <div class="find">
-          <h2>Daily songs</h2>
+          <h2>Daily Bangers</h2>
           <form role="search" id="find-form"><label for="find">Search every song</label><input id="find" type="search" autocomplete="off" placeholder="A title, a word, a genre"></form>
         </div>
         <p id="found" role="status">The last 15 of 18 songs, newest first.</p>
@@ -70,7 +70,7 @@
     (function () {
       var when = document.getElementById('when'), n = new Date();
       var today = [n.getFullYear(), ('0' + (n.getMonth() + 1)).slice(-2), ('0' + n.getDate()).slice(-2)].join('-');
-      if (when && when.dataset.date === today) when.textContent = "Today's song";
+      if (when && when.dataset.date === today) when.textContent = "Today's Daily Banger";
       var box = document.getElementById('find'), found = document.getElementById('found');
       var rows = [].slice.call(document.querySelectorAll('#rows > li')), start = found.textContent;
       var plain = function (t) { return t.toLowerCase().replace(/[‘’]/g, "'"); };
