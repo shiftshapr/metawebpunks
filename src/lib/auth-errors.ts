@@ -2,7 +2,7 @@
 export function formatAuthError(message: string): string {
   if (/popup.*block/i.test(message)) {
     return (
-      'Sign-in popup was blocked. Allow popups for metawebpunks.xyz ' +
+      'Sign-in popup was blocked. Allow popups for metawebpunks.com ' +
       '(Safari: address bar → Website Settings → Pop-up Windows → Allow), then click Sign in again.'
     );
   }
