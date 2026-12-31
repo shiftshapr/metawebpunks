@@ -7,6 +7,8 @@
 .song .feature .lead { max-width: 40rem; }
 .player { grid-column: 1 / -1; position: relative; z-index: 4; margin: 3rem 0 0; padding: 22px 26px 32px; background: url(/assets/home/paper-frame.svg) center / 100% 100% no-repeat; }
 .player iframe { display: block; width: 100%; height: 240px; border: 0; background: #14091a; }
+.player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #14091a; }
+.player .also { margin: 0; padding: .8rem 1.1rem 1rem; background: var(--night); color: var(--bone); font-weight: 800; }
 .player .pending { padding: 2rem; background: var(--night); }
 .song-signup { grid-column: 1 / -1; }
 

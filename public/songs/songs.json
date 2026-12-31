@@ -1,6 +1,13 @@
 {
  "songs": [
   {
+   "slug": "2026-12-31_put-a-person-on",
+   "title": "Put a Person On",
+   "date": "2026-12-31",
+   "pitch": "On New Year's Eve Miss Clothilde's freezer quits with the whole block's gumbo inside, and while the phone robot hears \"llama farm\" the neighbors turn its hold music into a zydeco and country hip hop kitchen party with one request: put a person on!",
+   "cover": true
+  },
+  {
    "slug": "2026-12-30_dont-lock-the-park",
    "title": "Don't Lock the Park",
    "date": "2026-12-30",
