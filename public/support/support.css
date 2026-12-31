@@ -1,0 +1,22 @@
+/* Support: extends /home.css and /request/request.css. An orange wall over a night-coloured desk. */
+.help { background: var(--specks), #e79a22; }
+.help h1 { text-shadow: .02em .026em 0 var(--magenta); }
+.help h1, .help .lead { position: relative; z-index: 3; }
+.help img { width: 300px; margin-bottom: -8rem; }
+.help-desk { background: var(--specks), var(--night); }
+.help-desk::before { background: var(--night); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.help-desk textarea { min-height: 11rem; }
+.help-desk .btn { margin-top: 1.3rem; }
+.help-desk .msg { margin: 0; font-weight: 800; }
+.help-desk .msg:not(:empty) { margin-top: 1rem; padding: .7rem 1rem; background: var(--gold); }
+.help-desk .msg.err { min-height: 0; }
+.help-desk .msg.err:not(:empty) { background: var(--plum); color: var(--yellow); }
+.help-desk .row { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; margin-top: 1rem; font-weight: 800; }
+.copy-btn { padding: .3rem .8rem .4rem; border: 3px solid var(--plum); background: none; color: inherit; font: 900 1.05rem/1 var(--street); cursor: pointer; }
+.copy-btn:hover { background: var(--gold); }
+.mine { display: grid; gap: .8rem; margin-top: 1rem; }
+.mine li { padding-top: .7rem; border-top: 3px solid var(--plum); overflow-wrap: anywhere; }
+.mine strong, .mine span { display: block; }
+.mine span { font-size: 1.1rem; }
+@media (max-width: 860px) { .help h1 { font-size: 21vw; } }
