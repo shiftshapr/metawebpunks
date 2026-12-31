@@ -1,0 +1,51 @@
+/* Daily songs page: extends /home.css. Written by build_pads.py in shiftshapr/music. */
+[hidden] { display: none !important; }
+.feature { background: var(--specks), var(--night); color: var(--bone); padding: 200px 0 4.5rem; }
+.feature-grid { display: grid; grid-template-columns: 43fr 57fr; gap: 0 6.5rem; align-items: center; }
+.feature .record { display: block; width: 100%; max-width: 500px; margin: 0; justify-self: start; }
+.feature .sleeve img, .feature .no-cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.flag { width: max-content; max-width: 100%; margin: 0 0 1.3rem -.6rem; padding: .75rem 1.4rem .95rem; font: 900 1.35rem/1.05 var(--street); color: var(--plum); background: url(/assets/home/btn-3.svg) center / 100% 100% no-repeat; transform: rotate(-1.5deg); }
+.feature h1 { font-size: clamp(3.8rem, 7.6vw, 7.4rem); margin: 0; color: var(--yellow); text-shadow: .02em .025em 0 var(--magenta); text-wrap: balance; }
+.feature .lead { max-width: 36rem; margin: 1.5rem 0 0; }
+.feature .cta-row { margin: 1.5rem 0 0 -.4rem; }
+.feature .btn-ink { background-image: url(/assets/home/btn-3.svg); color: var(--plum); }
+.all-songs { background: var(--specks), #e79a22; padding: clamp(6rem, 11vw, 10rem) 0 10rem; }
+.all-songs::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: -3px; height: clamp(50px, 7vw, 104px); background: url(/assets/home/edge-night.svg) center / 100% 100% no-repeat; transform: rotate(180deg); pointer-events: none; }
+.find { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.4rem 3rem; }
+.find h2 { font-size: clamp(3.6rem, 9vw, 8rem); text-shadow: .022em .026em 0 var(--magenta); transform: rotate(-1.2deg); }
+.find form { flex: 0 1 25rem; display: grid; gap: .3rem; padding: 1.3rem 1.7rem 1.7rem; background: url(/assets/home/paper-torn.svg) center / 100% 100% no-repeat; transform: rotate(.8deg); }
+.find label { font: 900 1.25rem/1 var(--street); }
+.find input { width: 100%; font: 500 1.3rem/1.2 var(--read); color: var(--plum); padding: .5rem .3rem; border: 0; border-bottom: 3px solid var(--plum); border-radius: 0; background: rgba(251, 184, 41, .26); }
+.find input::placeholder { color: #75566e; opacity: 1; }
+#found { margin: 1.4rem 0 1rem; font-weight: 800; }
+.song-rows { list-style: none; margin: 0; padding: 0; }
+.song-rows li { border-top: 4px solid var(--plum); }
+.song-rows li:last-child { border-bottom: 4px solid var(--plum); }
+.song-rows a { display: grid; grid-template-columns: 170px 1fr; gap: 0 2rem; align-items: center; padding: 1.1rem .8rem; text-decoration: none; }
+.pic img, .no-cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pic { border: 8px solid var(--bone); border-bottom-width: 14px; box-shadow: 4px 6px 0 rgba(27, 7, 34, .38); transform: rotate(-2.4deg); transition: transform .18s; }
+.song-rows li:nth-child(3n + 2) .pic { transform: rotate(2deg); }
+.song-rows li:nth-child(3n) .pic { transform: rotate(-.8deg); }
+.words { display: grid; gap: .45rem; min-width: 0; }
+.words time { font: 900 1.15rem/1 var(--street); }
+.words strong { font: 400 clamp(2.3rem, 5vw, 4.2rem)/.86 var(--wood-type); text-transform: uppercase; }
+.pitch { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 52rem; font-size: 1.15rem; line-height: 1.36; }
+.song-rows a:hover, .song-rows a:focus-visible { background: var(--plum); color: var(--bone); }
+.song-rows a:hover strong, .song-rows a:focus-visible strong { color: var(--yellow); }
+.song-rows a:hover .pic { transform: rotate(0) scale(1.05); }
+.all-songs .pad-hero input[type=email] { background: var(--bone) !important; color: var(--plum) !important; }
+@media (max-width: 860px) {
+  .feature { padding: 122px 0 2.6rem; }
+  .flag { font-size: 1.12rem; }
+  .feature-grid { display: block; }
+  .feature .record { width: 78%; margin: 0 0 2.2rem 2%; }
+  .feature h1 { font-size: 17vw; }
+  .all-songs { padding: 5.4rem 0 7rem; }
+  .find h2 { font-size: 17vw; }
+  .find form { flex-basis: 100%; }
+  .song-rows a { grid-template-columns: 104px 1fr; gap: 0 1.1rem; padding: 1rem 0; }
+  .pic { border-width: 5px; border-bottom-width: 9px; }
+  .words strong { font-size: 9vw; }
+  .pitch { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pic { transition: none; } }

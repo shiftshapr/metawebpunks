@@ -32,12 +32,6 @@ details.prompt .prose { font-size: .92rem; }
 .owner { border: 1px dashed var(--line); border-radius: 12px; padding: 1rem 1.2rem; }
 .owner h3 { margin-top: 0; }
 .owner li { margin: .4rem 0; color: var(--muted); }
-.song-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-.song-list a.card { display: block; text-decoration: none; color: inherit; }
-.song-list a.card:hover { border-color: var(--orange); }
-.song-list .date { font-size: .8rem; color: var(--orange); letter-spacing: .1em; text-transform: uppercase; }
-.song-list h3 { font-family: var(--display); margin: .25rem 0 .35rem; }
-.song-list p { margin: 0; color: var(--muted); }
 
 /* Per-song theme: --p1..--p3 and --accent are set on each pad from song.json theme */
 .pad-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--p3, #0a0612); }
@@ -52,7 +46,3 @@ details.prompt .prose { font-size: .92rem; }
 .pad-themed .pad-meta li { border-color: color-mix(in srgb, var(--p1) 45%, transparent); background: rgba(10, 6, 16, .5); color: var(--ink); }
 .pad-themed .copy-btn { background: color-mix(in srgb, var(--p1) 22%, transparent); border-color: color-mix(in srgb, var(--p1) 55%, transparent); }
 .pad-themed section { border-top-color: color-mix(in srgb, var(--p1) 18%, transparent); }
-.song-card { display: flex !important; gap: 1rem; align-items: center; border-left: 4px solid var(--p1) !important;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--p3) 70%, rgba(10, 6, 16, .8)), rgba(10, 6, 16, .75)) !important; }
-.song-card .thumb { width: 88px; height: 88px; object-fit: cover; border-radius: 10px; flex: none; }
-.song-list .song-card .date { color: var(--accent); }
