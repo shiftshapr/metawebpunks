@@ -166,7 +166,7 @@ h1 span:nth-child(4) { transform: rotate(.8deg); margin-left: .22em; }
   padding: 2.6rem 3.4rem 3rem 14.6rem; background: url(/assets/home/ticket.svg) center / 100% 100% no-repeat; position: relative; z-index: 2;
 }
 .ticket h3 { font-size: 2.1rem; }
-.banjo { grid-column: 1; grid-row: 3; justify-self: center; align-self: end; width: 330px; margin: 5.4rem 9rem -9.6rem 0; transform: rotate(-4deg); }
+.banjo { grid-column: 1; grid-row: 3; justify-self: center; align-self: end; width: 340px; margin: 5.4rem 9rem -9.6rem 0; transform: rotate(-4deg); }
 .form-grid { display: grid; gap: .9rem; margin-top: .9rem; }
 .form-grid label { display: grid; gap: .1rem; font-weight: 800; }
 .form-grid input { font: 500 1.25rem/1.2 var(--read); color: var(--plum); padding: .5rem .3rem; border: 0; border-bottom: 3px solid var(--plum); border-radius: 0; background: rgba(251, 184, 41, .26); width: 100%; }
@@ -175,17 +175,17 @@ h1 span:nth-child(4) { transform: rotate(.8deg); margin-left: .22em; }
 .form-note { font-size: 1.05rem; margin-top: .7rem; }
 
 /* ---- bangers, a fair poster pasted on a painted wall ---- */
-#tracks { background: var(--specks), var(--turq); padding: 7.4rem 0 10rem; }
+#tracks { background: var(--specks), var(--turq); padding: 10rem 0 10rem; }
 #tracks::before { background-image: url(/assets/home/edge-turq.svg); }
 .tracks { display: grid; grid-template-columns: 58fr 42fr; }
 .poster-hold { position: relative; margin: 11rem 0 0 -1.4rem; transform: rotate(-1.7deg); }
-.bull { position: absolute; z-index: 2; width: 74%; left: 29%; top: -17rem; }
+.bull { position: absolute; z-index: 2; width: 75%; left: 28%; top: -17rem; transform: translateY(-10%); }
 .poster { position: relative; container-type: inline-size; padding: 2.4rem 7% 7.5rem; background: url(/assets/home/poster.svg) center / 100% 100% no-repeat; }
 .poster h2, .poster h3, .poster li { mix-blend-mode: multiply; }
 .poster h2 span { display: block; white-space: nowrap; }
 .poster h2 span:first-child { font-size: 40cqw; line-height: .8; margin-left: -.02em; }
-.poster h2 span + span { font-size: 19.5cqw; line-height: .95; margin-top: 5cqw; }
-.poster h2 span:last-child { font-size: 23cqw; margin-top: 1cqw; }
+.poster h2 span + span { font-size: 40cqw; line-height: .82; margin-top: 3cqw; }
+.poster h2 span:last-child { font-size: 23cqw; margin-top: 3cqw; line-height: .95; }
 .poster h3 { display: flex; align-items: center; gap: .8rem; margin: 3.6cqw 0 3cqw; font-size: clamp(1.3rem, 5cqw, 2rem); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
 .poster h3::before, .poster h3::after { content: ""; flex: 1; height: 9px; border: solid var(--plum); border-width: 4px 0 2px; }
 .poster h3::after { flex: 2.2; transform: rotate(-.6deg); }
