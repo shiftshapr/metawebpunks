@@ -3,6 +3,7 @@
   "project": "metawebpunks",
   "site": "metawebpunks.xyz",
   "entries": [
+    {"id": "ten-metaweb-anthems-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Ten metaweb anthems, plus remixes", "summary": "The home and Anthems pages now describe the album as ten metaweb anthems plus remixes, instead of nine, and the wording around it is updated to match."},
     {"id": "anthems-page-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Anthems has its own page", "summary": "Anthems in the menu used to jump down the home page. It now opens a page with all fourteen tracks of Running w/Bulls, each linked to Spotify. The home page also shows the newest daily song."},
     {"id": "home-hide-ath-video-2026-12-31", "date": "2026-12-31", "status": "open", "title": "All Time High video off the home page for now", "summary": "The Listen section now points to Spotify and Tune.fm without the YouTube embed, until market sentiment turns."},
     {"id": "moving-logo-2026-12-30", "date": "2026-12-30", "status": "open", "title": "The logo moves", "summary": "The orange bars in the skull's mohawk now rise and fall like a live equalizer. Visitors who have turned motion off on their device see the still logo."},
