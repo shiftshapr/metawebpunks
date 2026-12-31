@@ -3,6 +3,7 @@
   "project": "metawebpunks",
   "site": "metawebpunks.xyz",
   "entries": [
+    {"id": "home-hide-ath-video-2026-12-31", "date": "2026-12-31", "status": "open", "title": "All Time High video off the home page for now", "summary": "The Listen section now points to Spotify and Tune.fm without the YouTube embed, until market sentiment turns."},
     {"id": "moving-logo-2026-12-30", "date": "2026-12-30", "status": "open", "title": "The logo moves", "summary": "The orange bars in the skull's mohawk now rise and fall like a live equalizer. Visitors who have turned motion off on their device see the still logo."},
     {"id": "home-inscribed-copy-2026-12-30", "date": "2026-12-30", "status": "open", "title": "The home page says what is on Bitcoin and what is on Spotify", "summary": "The headline, the page description used in link previews, and the track list note no longer say the music is inscribed on Bitcoin. The dynamic punk ordinals are inscribed on Bitcoin; the music is on Spotify."},
     {"id": "new-logo-2026-12-30", "date": "2026-12-30", "status": "open", "title": "New logo", "summary": "Every page now carries the new Metaweb Punks logo: a sugar skull with an equalizer mohawk beside the band's name in ripped lettering. It replaces the MP square. Browser tabs and phone home screens show a matching skull icon."},
