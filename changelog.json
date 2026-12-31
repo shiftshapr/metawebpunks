@@ -3,6 +3,7 @@
   "project": "metawebpunks",
   "site": "metawebpunks.xyz",
   "entries": [
+    {"id": "request-new-look-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Request a song has the new look", "summary": "The Request a song page now matches the rest of the site. The questions and how requests are sent are the same as before."},
     {"id": "bangers-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Anthems are now Bangers, and the daily song is the Daily Banger", "summary": "The home page headline now ends with Bangers built for the metaweb, the album is ten metaweb bangers plus remixes, and the Anthems page is called Album Bangers. The daily song is now the Daily Banger, and its page is Daily Bangers. Old links still work."},
     {"id": "cryptosista-mix-name-2026-12-30", "date": "2026-12-30", "status": "open", "title": "CryptoSista Mix has its name back", "summary": "Track 12 on the album page is listed by its real title, Danca de Los Pixales (CryptoSista Mix)."},
     {"id": "song-pages-new-look-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Every daily song page has the new look", "summary": "Each song page now matches the home page and takes its colours from the song's own palette. It has the player, the story, the mix of genres, video ideas and every prompt, plus links to the songs before and after."},
