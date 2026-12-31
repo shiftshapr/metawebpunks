@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
+  async redirects() {
+    // The Bangers page was called Anthems until 2026-12-30.
+    return [{ source: '/anthems', destination: '/bangers/', permanent: true }];
+  },
   async rewrites() {
     return {
       beforeFiles: [{ source: '/', destination: '/index.html' }],

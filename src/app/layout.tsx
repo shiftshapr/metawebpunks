@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>Metaweb Punks</span>
           </a>
           <nav className="site-nav is-open-desktop" aria-label="Primary">
-            <a href="/songs/">Daily songs</a>
+            <a href="/songs/">Daily Bangers</a>
             <a href="/request/">Request a song</a>
             <a href="/support/">Support</a>
           </nav>
