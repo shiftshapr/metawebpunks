@@ -32,6 +32,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <div className="footer-inner">
               <p>&copy; Metaweb Punks. Contact: <a href="mailto:contact@metawebpunks.xyz">contact@metawebpunks.xyz</a></p>
               <div className="footer-links">
+                <a href="/support/">Support</a>
                 <a href="https://x.com/metawebpunks" target="_blank" rel="noopener noreferrer">X</a>
                 <a href="https://theoverweb.org">Overweb</a>
                 <a href="https://webfour.foundation">Webfour</a>

@@ -3,6 +3,7 @@
   "project": "metawebpunks",
   "site": "metawebpunks.xyz",
   "entries": [
+    {"id": "support-footer-link-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Support link in the footer", "summary": "Every page now has a link to the support page at the bottom."},
     {"id": "support-new-look-2026-12-30", "date": "2026-12-30", "status": "open", "title": "The support page has the new look", "summary": "The support page now matches the rest of the site. The questions and how messages are sent are the same as before."},
     {"id": "alerts-contact-2026-12-31", "date": "2026-12-31", "status": "open", "title": "New tickets and song requests are announced to contact@metawebpunks.xyz", "summary": "The email that says a new support ticket or song request has arrived now goes to contact@metawebpunks.xyz by default."},
     {"id": "request-new-look-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Request a song has the new look", "summary": "The Request a song page now matches the rest of the site. The questions and how requests are sent are the same as before."},
