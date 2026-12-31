@@ -4,7 +4,7 @@
 .ask .wrap { display: grid; grid-template-columns: 66fr 34fr; gap: 0 2rem; }
 .ask h1 { margin: 0; font-size: clamp(4.4rem, 10vw, 9.6rem); text-shadow: .02em .026em 0 var(--yellow); transform: rotate(-1.4deg); }
 .ask .lead { max-width: 40rem; margin: 1.8rem 0 0 .3rem; font-weight: 800; }
-.ask img { align-self: end; justify-self: center; width: 330px; margin: 0 0 -9rem; transform: rotate(4deg); position: relative; z-index: 2; pointer-events: none; }
+.ask img { align-self: end; justify-self: center; width: 342px; margin: 0 0 -9rem; transform: rotate(4deg); position: relative; z-index: 2; pointer-events: none; }
 .desk { background: var(--specks), var(--turq); padding: 2.6rem 0 11rem; overflow: visible; }
 .desk::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 3px); height: clamp(46px, 6vw, 90px); background: var(--turq); -webkit-mask: url(/assets/home/edge-night.svg) center / 100% 100% no-repeat; mask: url(/assets/home/edge-night.svg) center / 100% 100% no-repeat; pointer-events: none; }
 .req { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); gap: 2rem 2.6rem; align-items: start; }

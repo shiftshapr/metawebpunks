@@ -230,7 +230,7 @@ h1 span:nth-child(4) { transform: rotate(.8deg); margin-left: .22em; }
 .quotes cite { display: block; margin-top: .8rem; font: 900 1.15rem/1.1 var(--street); }
 .quotes blockquote:nth-child(2) { grid-row: 2; justify-self: start; max-width: 27rem; margin: 2.4rem 0 0 9rem; padding: 1.8rem 2.2rem 2.2rem; background: url(/assets/home/paper-bone.svg) center / 100% 100% no-repeat; transform: rotate(1.7deg); }
 .quotes blockquote:nth-child(2) p { font: 900 1.65rem/1.1 var(--street); }
-.guitarist { position: absolute; z-index: 2; right: -1%; bottom: -15.5rem; width: 372px; transform: rotate(3.4deg); }
+.guitarist { position: absolute; z-index: 2; right: -1%; bottom: -15.5rem; width: 385px; transform: rotate(3.4deg); }
 
 /* ---- footer ---- */
 .site-footer { position: relative; z-index: 3; background: var(--specks), url(/assets/home/garland-foot.svg) 50% 0 / max(100%, 1180px) auto no-repeat, #210a2b; color: var(--bone); padding: clamp(140px, 12.5vw, 220px) 0 2.6rem; }
@@ -246,7 +246,8 @@ h1 span:nth-child(4) { transform: rotate(.8deg); margin-left: .22em; }
   .site-nav a:nth-child(3) { width: 112px; font-size: 1rem; }
   .brand { width: 214px; height: 76px; background-size: 168px 47px, 100% 100%; }
   .hero-words { padding-left: 4rem; }
-  .guitarist { width: 290px; bottom: -13rem; }
+  .guitarist { width: 300px; bottom: -13rem; }
+  .bassist { right: 12px; }
   .coin { display: none; }
 }
 
@@ -322,7 +323,7 @@ h1 span:nth-child(4) { transform: rotate(.8deg); margin-left: .22em; }
   .quotes { display: block; margin-top: 3rem; }
   .quotes blockquote:first-child p { font-size: 13.4vw; text-indent: 0; }
   .quotes blockquote:nth-child(2) { margin: 2rem 28% 0 -.4rem; padding: 1.5rem 1.5rem 1.8rem; }
-  .guitarist { width: 170px; right: -1.6rem; bottom: -9.4rem; }
+  .guitarist { width: 176px; right: -.7rem; bottom: -9.4rem; }
   .site-footer { padding-top: 118px; background-size: auto, 900px auto, auto; }
 }
 
