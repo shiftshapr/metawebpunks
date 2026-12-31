@@ -1,4 +1,4 @@
-# metawebpunks.xyz
+# metawebpunks.com
 
 The Metaweb Punks site, on the estate stack (the same pattern as desirableproperties.org): a small Next.js app.
 
@@ -12,7 +12,7 @@ The Metaweb Punks site, on the estate stack (the same pattern as desirableproper
 | Branch | Box | Address | PM2 process | Port |
 |---|---|---|---|---|
 | `staging` | #2 | https://staging.metawebpunks.xyz | `metawebpunks-staging` | 3032 |
-| `main` | #1 | https://metawebpunks.xyz | `metawebpunks` | 3031 |
+| `main` | #1 | https://metawebpunks.com (metawebpunks.xyz redirects) | `metawebpunks` | 3031 |
 
 Setup, environment, deploys and the Hermes API: [docs/ESTATE.md](docs/ESTATE.md).
 

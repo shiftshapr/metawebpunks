@@ -23,6 +23,9 @@ npm ci --no-audit --no-fund
 
 echo "[2/4] build into .next-build"
 rm -rf .next-build
+# The serving build's generated types name the pages it had. If a page has moved or gone since, the
+# type check below fails on them. The running server doesn't use them.
+rm -rf .next/types .next/dev/types
 MWP_ENV="$ROLE" NEXT_DIST_DIR=.next-build NEXT_TELEMETRY_DISABLED=1 npx next build
 
 echo "[3/4] swap build and reload ${NAME}"
