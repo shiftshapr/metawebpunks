@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/** Layout for the Next.js pages (admin, support). The public site itself is plain HTML in public/. */
+/** Layout for /admin/. The support page has its own layout in (site); the rest of the site is plain HTML in public/. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
