@@ -42,3 +42,21 @@
     })
     .catch(function () {});
 })();
+
+// Home page: put the newest daily song in the frame. The song builder writes songs.json, newest
+// first; until it exists the frame keeps its plain link to the songs page.
+(function () {
+  var box = document.getElementById('today');
+  if (!box || !window.fetch) return;
+  fetch('/songs/songs.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var s = d && d.songs && d.songs[0];
+    if (!s || !/^[\w-]+$/.test(s.slug)) return;
+    var n = new Date();
+    var today = [n.getFullYear(), ('0' + (n.getMonth() + 1)).slice(-2), ('0' + n.getDate()).slice(-2)].join('-');
+    box.href = '/songs/' + s.slug + '/';
+    box.querySelector('b').textContent = s.date === today ? "Today's song" : 'Latest song';
+    box.querySelector('strong').textContent = s.title;
+    box.querySelector('.today-words span').textContent = 'Play it and read the story';
+    if (s.cover) box.querySelector('img').src = '/songs/' + s.slug + '/cover.jpg';
+  }).catch(function () {});
+})();
