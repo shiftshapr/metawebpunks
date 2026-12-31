@@ -4,87 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Metaweb Punks | The First Ordinal Band</title>
-  <meta name="description" content="Metaweb Punks: nine crypto anthems on Bitcoin ordinals, plus a 10k pixel punk collection. The first ordinal band.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <meta name="description" content="Metaweb Punks: dynamic punk ordinals inscribed on Bitcoin, and ten metaweb bangers plus remixes on Spotify. The first ordinal band.">
+  <meta name="theme-color" content="#1a9a94">
+  <link rel="preload" href="/assets/home/toro-wood.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/home/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The home page has its own look, drawn from the Running w/Bulls cover. The other pages use styles.css. -->
+  <link rel="stylesheet" href="/home.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="brand" href="/">
-      <span class="brand-mark">MP</span>
-      <span>Metaweb Punks</span>
-    </a>
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-name">Metaweb Punks</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <!-- The menu is a string of papel picado. The fifth flag is torn on purpose. -->
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       <a href="#listen">Listen</a>
-      <a href="/songs/">Daily songs</a>
+      <a href="/songs/">Daily Bangers</a>
       <a href="/request/">Request a song</a>
       <a href="#collection">Collection</a>
-      <a href="#tracks">Anthems</a>
+      <a href="/bangers/">Album Bangers</a>
       <a href="#overweb">Overweb</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <p class="hero-kicker">The First Ordinal Band</p>
-          <h1>Music inscribed on Bitcoin. Punks built for the metaweb.</h1>
-          <p class="hero-lead">
-            Metaweb Punks blends crypto anthems with ordinal culture: songs that celebrate the run,
-            the moon, and the metaweb, plus an upcoming 10k pixel punk collection on Bitcoin.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://open.spotify.com/album/3bHHAagReuYA5VGuiLLWaR" target="_blank" rel="noopener noreferrer">Stream on Spotify</a>
-            <a class="btn btn-secondary" href="#collection">Join allow list</a>
-          </div>
+      <figure class="record">
+        <img class="vinyl" src="/assets/home/vinyl.svg" width="612" height="612" alt="">
+        <span class="sleeve">
+          <img class="cover" src="/assets/home/cover-1440.webp" srcset="/assets/home/cover-720.webp 720w, /assets/home/cover-1440.webp 1440w" sizes="(max-width: 860px) 84vw, 560px" width="1440" height="1440" fetchpriority="high" alt="Album cover of Running w/Bulls by Metaweb Punks: a skeleton band with a bass, a painted guitar and a banjo stands with a bull in sugar skull paint and a marigold garland, under a sunset with Bitcoin coins and drones">
+        </span>
+        <img class="garland" src="/assets/home/garland-cover.svg" width="600" height="640" alt="">
+      </figure>
+      <div class="hero-words">
+        <div class="delivery">
+          <img src="/assets/home/drone.webp" width="358" height="264" alt="">
+          <p>The First Ordinal Band</p>
         </div>
-        <figure class="hero-media">
-          <img src="/assets/hero-band.webp" width="1440" height="810" alt="Metaweb Punks: golden moon over a neon city">
-        </figure>
+        <h1><span>Punks inscribed</span> <span>on Bitcoin.</span> <span>Bangers built</span> <span>for the metaweb.</span></h1>
+        <p class="lead">
+          Metaweb Punks blends metaweb bangers with ordinal culture: songs that celebrate the run,
+          the moon, and the metaweb, plus an upcoming 10k pixel punk collection on Bitcoin.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-ink" href="https://open.spotify.com/album/3bHHAagReuYA5VGuiLLWaR" target="_blank" rel="noopener noreferrer">Stream on Spotify</a>
+          <a class="btn btn-paper" href="#collection">Join allow list</a>
+        </div>
       </div>
+      <div class="fence" aria-hidden="true"></div>
     </section>
 
     <section id="listen">
-      <div class="section-inner">
-        <h2>Listen</h2>
-        <p class="lead">
-          Nine crypto anthems from the first ordinal band. Start with <strong>All Time High</strong>,
-          then explore the full catalog on Spotify and Tune.fm.
-        </p>
-        <div class="embed-wrap">
-          <iframe
-            title="All Time High on YouTube"
-            src="https://www.youtube.com/embed/AtsKnhtcxsw"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            loading="lazy"></iframe>
+      <div class="wrap listen">
+        <div class="listen-words">
+          <h2>Listen</h2>
+          <p class="lead">
+            Ten metaweb bangers, plus remixes, from the first ordinal band. Hear the full catalog on Spotify and Tune.fm.
+          </p>
+          <div class="signpost">
+            <a href="https://open.spotify.com/album/3bHHAagReuYA5VGuiLLWaR" target="_blank" rel="noopener noreferrer">Spotify album</a>
+            <a href="https://tune.fm/@MetawebPunks/#music" target="_blank" rel="noopener noreferrer">Tune.fm</a>
+            <a href="https://x.com/metawebpunks" target="_blank" rel="noopener noreferrer">X / @metawebpunks</a>
+          </div>
         </div>
-        <div class="platform-row">
-          <a href="https://open.spotify.com/album/3bHHAagReuYA5VGuiLLWaR" target="_blank" rel="noopener noreferrer">Spotify album</a>
-          <a href="https://tune.fm/@MetawebPunks/#music" target="_blank" rel="noopener noreferrer">Tune.fm</a>
-          <a href="https://x.com/metawebpunks" target="_blank" rel="noopener noreferrer">X / @metawebpunks</a>
+        <div class="stage">
+          <!-- site.js fills this with the newest daily song from /songs/songs.json. -->
+          <a class="today" id="today" href="/songs/">
+            <img src="/assets/home/cover-720.webp" width="720" height="720" loading="lazy" alt="">
+            <span class="today-words"><b>Daily Bangers</b><strong>A new song every day</strong><span>Hear the latest</span></span>
+          </a>
+          <img class="bassist" src="/assets/home/bass.webp" width="438" height="620" loading="lazy" alt="">
         </div>
       </div>
     </section>
 
     <section id="collection">
-      <div class="section-inner">
-        <h2>Ordinal collection</h2>
-        <p class="lead">
-          Upcoming mint: 10,000 pixelated punks with skull motifs, tied to the Metaweb Punks universe.
-          Generator tooling lives in the Meta-Layer estate; mint timeline and marketplace links are TBD.
-        </p>
-        <div class="gallery-grid">
-          <img src="/assets/metaweb-pioneers.png" width="1024" height="576" alt="Metaweb pioneers artwork">
-          <img src="/assets/punk-running-bulls.png" width="1024" height="576" alt="Punk running with bulls artwork">
+      <div class="wrap collection">
+        <div class="collection-words">
+          <h2>Ordinal collection</h2>
+          <p class="lead">
+            Upcoming mint: 10,000 pixelated punks with skull motifs, tied to the Metaweb Punks universe.
+            Generator tooling lives in the Meta-Layer estate; mint timeline and marketplace links are TBD.
+          </p>
         </div>
-        <div class="mint-panel">
+        <div class="punks" role="img" aria-label="Metaweb pioneers artwork: fourteen pixel punks with painted skulls, in crowns, helmets, hats and a space suit">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <img class="banjo" src="/assets/home/banjo.webp" width="370" height="631" loading="lazy" alt="">
+        <div class="ticket">
           <h3>Allow list (upcoming mint)</h3>
           <p>Get on the list for the 10,000-punk mint on Bitcoin.</p>
           <form class="form-grid" id="allowlist-form" action="mailto:contact@metawebpunks.xyz" method="post" enctype="text/plain">
@@ -96,7 +104,7 @@
               BTC Taproot wallet (optional)
               <input type="text" name="wallet" autocomplete="off" placeholder="bc1p...">
             </label>
-            <button class="btn btn-primary" type="submit">Request allow list spot</button>
+            <button class="btn btn-ink" type="submit">Request allow list spot</button>
           </form>
           <p class="form-note">
             Submitting opens your email app with a message to contact@metawebpunks.xyz.
@@ -106,85 +114,98 @@
     </section>
 
     <section id="tracks">
-      <div class="section-inner">
-        <h2>Nine crypto anthems</h2>
-        <p class="lead">Recovered from the live metawebpunks.xyz Hostinger site (Aug 2026).</p>
-        <div class="grid-2">
-          <div class="card">
+      <div class="wrap tracks">
+        <div class="poster-hold">
+          <img class="bull" src="/assets/home/bull.webp" width="846" height="813" loading="lazy" alt="">
+          <div class="poster">
+            <h2><span>Ten</span> <span>metaweb bangers</span> <span>+ remixes</span></h2>
             <h3>Featured tracks</h3>
             <ul class="track-list">
-              <li><strong>All Time High</strong></li>
-              <li><strong>Dog Go To The Moon</strong></li>
-              <li><strong>Moon Hop</strong></li>
-              <li><strong>Dot Meta</strong></li>
-              <li><strong>Good Morning LFG</strong></li>
+              <li>All Time High</li>
+              <li>Dog Go To The Moon</li>
+              <li>Moon Hop</li>
+              <li>Dot Meta</li>
+              <li>Good Morning LFG</li>
             </ul>
           </div>
-          <div class="card">
+        </div>
+        <div class="more">
+          <img class="city" src="/assets/home/city-960.webp" width="960" height="960" loading="lazy" alt="Metaweb Punks: golden moon over a neon city">
+          <div class="note">
             <h3>More on the album</h3>
-            <p>Additional anthems ship on the Spotify album and Tune.fm profile. Full track list and ordinal inscription IDs coming soon.</p>
-            <div class="platform-row">
-              <a href="https://open.spotify.com/album/3bHHAagReuYA5VGuiLLWaR" target="_blank" rel="noopener noreferrer">Full album</a>
-            </div>
+            <p>There are fourteen tracks on Running w/Bulls, with the remixes. Every one is a click away.</p>
+            <a class="btn btn-ink" href="/bangers/">See every banger</a>
           </div>
+          <img class="coin" src="/assets/home/coin.webp" width="158" height="157" loading="lazy" alt="">
         </div>
       </div>
     </section>
 
     <section id="overweb">
-      <div class="section-inner">
-        <h2>Part of the Overweb estate</h2>
-        <p class="lead">
-          Metaweb Punks sits alongside the Overweb substrate vision, BRC333 forever artifacts,
-          and Bridgit coordination. Music and punks are culture layers on the same metaweb stack.
-        </p>
-        <div class="grid-2">
-          <div class="card">
+      <div class="wrap overweb">
+        <div class="overweb-words">
+          <h2>Part of the Overweb estate</h2>
+          <p class="lead">
+            Metaweb Punks sits alongside the Overweb substrate vision, BRC333 forever artifacts,
+            and Bridgit coordination. Music and punks are culture layers on the same metaweb stack.
+          </p>
+        </div>
+        <ul class="stops">
+          <li>
+            <img src="/assets/home/ic-overweb.svg" width="220" height="190" loading="lazy" alt="">
             <h3>Overweb</h3>
             <p>Layers, ML-REQ/ADR governance, and sociotechnical contracts for building on the metaweb.</p>
-            <p><a href="https://theoverweb.org">theoverweb.org</a></p>
-          </div>
-          <div class="card">
+            <a href="https://theoverweb.org">theoverweb.org</a>
+          </li>
+          <li>
+            <img src="/assets/home/ic-webfour.svg" width="220" height="190" loading="lazy" alt="">
             <h3>Webfour Foundation</h3>
             <p>Funding mechanism for Overweb estate projects and infrastructure.</p>
-            <p><a href="https://webfour.foundation">webfour.foundation</a></p>
-          </div>
-          <div class="card">
+            <a href="https://webfour.foundation">webfour.foundation</a>
+          </li>
+          <li>
+            <img src="/assets/home/ic-brc333.svg" width="220" height="190" loading="lazy" alt="">
             <h3>BRC333 Studio</h3>
             <p>Badges, books, blogs, and attestations at app.brc333.xyz. Metaweb Book includes a Metaweb Punk add-on.</p>
-            <p><a href="https://app.brc333.xyz">app.brc333.xyz</a></p>
-          </div>
-          <div class="card">
+            <a href="https://app.brc333.xyz">app.brc333.xyz</a>
+          </li>
+          <li>
+            <img src="/assets/home/ic-bridgit.svg" width="220" height="190" loading="lazy" alt="">
             <h3>Bridgit</h3>
             <p>Coordination and campaign tooling across the estate.</p>
-            <p><a href="https://bridgit.io">bridgit.io</a></p>
-          </div>
-        </div>
-        <div class="quote-grid">
-          <blockquote class="quote card">
-            "The metaweb is where culture, code, and coordination meet on open layers."
+            <a href="https://bridgit.io">bridgit.io</a>
+          </li>
+        </ul>
+        <div class="quotes">
+          <blockquote>
+            <p>“The metaweb is where culture, code, and coordination meet on open layers.”</p>
             <cite>Overweb estate vision</cite>
           </blockquote>
-          <blockquote class="quote card">
-            Ordinal music plus pixel punks: forever artifacts with a soundtrack.
+          <blockquote>
+            <p>Ordinal music plus pixel punks: forever artifacts with a soundtrack.</p>
             <cite>Metaweb Punks narrative (estate draft)</cite>
           </blockquote>
+          <img class="guitarist" src="/assets/home/guitar.webp" width="514" height="842" loading="lazy" alt="">
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <p>&copy; Metaweb Punks. Contact: <a href="mailto:contact@metawebpunks.xyz">contact@metawebpunks.xyz</a></p>
-      <div class="footer-links">
-        <a href="https://x.com/metawebpunks" target="_blank" rel="noopener noreferrer">X</a>
-        <a href="https://theoverweb.org">Overweb</a>
-        <a href="https://webfour.foundation">Webfour</a>
+    <div class="wrap">
+      <div data-estate-follow></div>
+      <div class="footer-inner">
+        <p>&copy; Metaweb Punks. Contact: <a href="mailto:contact@metawebpunks.xyz">contact@metawebpunks.xyz</a></p>
+        <div class="footer-links">
+          <a href="https://x.com/metawebpunks" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://theoverweb.org">Overweb</a>
+          <a href="https://webfour.foundation">Webfour</a>
+        </div>
       </div>
     </div>
   </footer>
 
   <script src="/site.js" defer></script>
+  <script src="https://desirableproperties.org/estate/follow-row.js" defer></script>
 </body>
 </html>

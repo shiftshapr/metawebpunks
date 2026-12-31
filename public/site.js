@@ -23,7 +23,7 @@
       var form = document.createElement('form');
       form.className = 'song-signup';
       form.style.cssText = 'display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem';
-      form.innerHTML = '<label for="ss-email" style="font-weight:600">Get each new song by email</label>' +
+      form.innerHTML = '<label for="ss-email" style="font-weight:600">Get each Daily Banger by email</label>' +
         '<input id="ss-email" type="email" required placeholder="you@example.com" style="font:inherit;color:inherit;background:rgba(0,0,0,.35);border:1px solid rgba(250,117,0,.3);border-radius:10px;padding:.45rem .7rem">' +
         '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
         '<button class="btn btn-primary" type="submit">Sign up</button><span class="ss-msg" role="status" style="font-size:.9rem"></span>';
@@ -41,4 +41,22 @@
       });
     })
     .catch(function () {});
+})();
+
+// Home page: put the newest daily song in the frame. The song builder writes songs.json, newest
+// first; until it exists the frame keeps its plain link to the songs page.
+(function () {
+  var box = document.getElementById('today');
+  if (!box || !window.fetch) return;
+  fetch('/songs/songs.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var s = d && d.songs && d.songs[0];
+    if (!s || !/^[\w-]+$/.test(s.slug)) return;
+    var n = new Date();
+    var today = [n.getFullYear(), ('0' + (n.getMonth() + 1)).slice(-2), ('0' + n.getDate()).slice(-2)].join('-');
+    box.href = '/songs/' + s.slug + '/';
+    box.querySelector('b').textContent = s.date === today ? "Today's Daily Banger" : 'Latest Daily Banger';
+    box.querySelector('strong').textContent = s.title;
+    box.querySelector('.today-words span').textContent = 'Play it and read the story';
+    if (s.cover) box.querySelector('img').src = '/songs/' + s.slug + '/cover.jpg';
+  }).catch(function () {});
 })();
