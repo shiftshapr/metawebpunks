@@ -4,6 +4,8 @@ The Metaweb Punks site, on the estate stack (the same pattern as desirableproper
 
 - **The public site is plain HTML** in `public/` (home, `/songs/` daily song pads, `/request/`), served as is.
   `skills/song-make/build_pads.py` in shiftshapr/music writes the pads into `public/songs/`.
+- **The home page has its own look**, drawn from the Running w/Bulls cover: `public/home.css` and
+  `public/assets/home/`. The other pages use `public/styles.css`. Tilts, torn edges and worn type are on purpose.
 - **The app** (`src/`) adds sign-in (Web3Auth through Gov Hub), `/admin/`, support tickets (song requests
   arrive as tickets), new-song emails (broadcast) and beta flags.
 

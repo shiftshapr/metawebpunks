@@ -1,0 +1,23 @@
+/* Anthems page: extends /home.css. The set list is pasted on the painted wall. */
+.album { background: var(--specks), var(--turq); padding: 200px 0 11rem; }
+.album-grid { display: grid; grid-template-columns: 38fr 62fr; gap: 0 5rem; align-items: start; }
+.album .record { margin: 1.5rem 0 0; width: 92%; }
+.album .cta-row { margin: 2.6rem 0 0 .4rem; }
+.album h1 { font-size: clamp(4.6rem, 12vw, 11rem); color: var(--yellow); text-shadow: .02em .025em 0 var(--plum); margin: 0; transform: rotate(-1deg); }
+.album .lead { color: #fff; font-weight: 800; margin: 1rem 0 1.4rem .3rem; }
+.setlist { list-style: none; margin: 0 -1rem 0 -1.2rem; padding: 2.6rem 3rem 4rem; background: url(/assets/home/poster.svg) center / 100% 100% no-repeat; }
+.setlist a { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: baseline; gap: 0 .6rem; padding: .5rem 0 .55rem; border-bottom: 3px solid var(--plum); text-decoration: none; }
+.setlist li:last-child a { border-bottom: 0; }
+.setlist .n, .setlist .d { font: 900 1.3rem/1 var(--street); }
+.setlist .t { font: 400 clamp(1.9rem, 3vw, 2.7rem)/.92 var(--wood-type); text-transform: uppercase; }
+.setlist em { font: 900 1.15rem/1 var(--street); text-transform: none; white-space: nowrap; }
+.setlist a:hover, .setlist a:focus-visible { background: var(--plum); color: var(--gold); box-shadow: -10px 0 0 var(--plum), 10px 0 0 var(--plum); }
+.more-songs { color: #fff; font-weight: 800; margin: 1.4rem 0 0 .4rem; }
+@media (max-width: 860px) {
+  .album { padding: 118px 0 7rem; }
+  .album-grid { display: flex; flex-direction: column-reverse; gap: 3rem; align-items: stretch; }
+  .album h1 { font-size: 22vw; }
+  .album .record { width: 82%; }
+  .setlist { margin: 0 -.6rem; padding: 1.8rem 1.5rem 3rem; }
+  .setlist a { grid-template-columns: 1.8rem 1fr auto; }
+}
