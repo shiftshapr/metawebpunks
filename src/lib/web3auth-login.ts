@@ -163,9 +163,9 @@ function useSocialLoginOnly() {
 
 function ensureApexDomain() {
   if (typeof window === 'undefined') return;
-  if (window.location.hostname !== 'www.metawebpunks.xyz') return;
+  if (!['www.metawebpunks.com', 'metawebpunks.xyz', 'www.metawebpunks.xyz'].includes(window.location.hostname)) return;
   window.location.replace(
-    `https://metawebpunks.xyz${window.location.pathname}${window.location.search}${window.location.hash}`,
+    `https://metawebpunks.com${window.location.pathname}${window.location.search}${window.location.hash}`,
   );
 }
 

@@ -4,15 +4,18 @@ import { hasSessionCookie } from '@/lib/auth-session-cookie';
 import { PREVIEW_COOKIE, isBetaFlag, previewAllowed } from '@/lib/flags';
 
 /** APIs that need a session (checked fully in each route). Admin pages are gated in the browser. */
+const OLD_HOSTS = new Set(['www.metawebpunks.com', 'metawebpunks.xyz', 'www.metawebpunks.xyz']);
+
 const PROTECTED_API_PREFIXES = ['/api/admin/', '/api/support/admin/'];
 
 export function proxy(request: NextRequest) {
   const host = (request.headers.get('host') || '').split(':')[0];
   const { pathname, searchParams } = request.nextUrl;
 
-  if (host === 'www.metawebpunks.xyz') {
-    const proto = request.headers.get('x-forwarded-proto') || 'https';
-    return NextResponse.redirect(`${proto}://metawebpunks.xyz${pathname}${request.nextUrl.search}`, 301);
+  // metawebpunks.com is the main address: www and the old .xyz addresses go to the same page there.
+  // APIs still answer on the old hosts so a form posted from an old open tab keeps working.
+  if (OLD_HOSTS.has(host) && !pathname.startsWith('/api/')) {
+    return NextResponse.redirect(`https://metawebpunks.com${pathname}${request.nextUrl.search}`, 301);
   }
 
   if (PROTECTED_API_PREFIXES.some((p) => pathname.startsWith(p))) {
