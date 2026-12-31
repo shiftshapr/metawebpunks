@@ -52,7 +52,7 @@ export function SupportClient() {
               <a href="/request/">Request a song</a>.
             </p>
           </div>
-          <img src="/assets/home/bass.webp" alt="" />
+          <img src="/assets/home/bass-whole.webp" alt="" />
         </div>
       </section>
       <section className="desk help-desk">

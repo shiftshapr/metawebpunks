@@ -3,6 +3,7 @@
   "project": "metawebpunks",
   "site": "metawebpunks.xyz",
   "entries": [
+    {"id": "band-cutouts-2026-12-31", "date": "2026-12-31", "status": "open", "title": "The whole band is cut out properly", "summary": "The guitarist and the bass player are now cut out whole on the front page, Request a song and Support: full faces, hats, scarves and guitar."},
     {"id": "home-ten-bangers-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Ten bangers on the front page", "summary": "The front page poster now says Ten bangers + remixes, and the banjo player and the bull are cut out whole on their left sides."},
     {"id": "metawebpunks-com-2026-12-31", "date": "2026-12-31", "status": "open", "title": "metawebpunks.com is the main address", "summary": "The site now lives at metawebpunks.com. Old metawebpunks.xyz links go to the same page on .com, and the contact address is howdy@metawebpunks.com."},
     {"id": "support-footer-link-2026-12-30", "date": "2026-12-30", "status": "open", "title": "Support link in the footer", "summary": "Every page now has a link to the support page at the bottom."},
