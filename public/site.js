@@ -60,3 +60,12 @@
     if (s.cover) box.querySelector('img').src = '/songs/' + s.slug + '/cover.jpg';
   }).catch(function () {});
 })();
+
+// Movement (motion.css and motion.js) for every page that has this script. Take this block out to keep the site still.
+(function () {
+  var css = document.createElement('link'), js = document.createElement('script');
+  css.rel = 'stylesheet'; css.href = '/motion.css';
+  js.src = '/motion.js';
+  css.onload = function () { document.body.appendChild(js); };
+  document.head.appendChild(css);
+})();
