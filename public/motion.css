@@ -1,0 +1,78 @@
+/* Movement. motion.js turns each move on with a class on <html>, and only for people who haven't
+   asked for less motion. It uses translate, rotate and scale, so the tilts in home.css stay as they are. */
+.mohawk { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- the drone hovers ---- */
+  .move-hover .delivery.m-on img { animation: drone 5.2s ease-in-out infinite; }
+  .move-hover .delivery.m-on p { animation: banner 5.2s ease-in-out infinite; transform-origin: 40% -40px; }
+  @keyframes drone {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    22% { translate: 7px -11px; rotate: 2.4deg; }
+    48% { translate: 1px -4px; rotate: -.6deg; }
+    73% { translate: -8px -13px; rotate: -2.6deg; }
+  }
+  @keyframes banner {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    28% { translate: 7px -11px; rotate: -2.2deg; }
+    54% { translate: 1px -4px; rotate: 1deg; }
+    79% { translate: -8px -13px; rotate: 2.4deg; }
+  }
+
+  /* ---- the musicians sway: two beats of the logo's bars to one sway, each a little off the others.
+     The sideways part keeps their feet planted while the rest of them leans. ---- */
+  .move-sway :is(.guitarist, .bassist, .banjo, .ask img).m-on { animation: sway 4.8s linear infinite; }
+  .move-sway .bassist.m-on { animation-delay: -.5s; }
+  .move-sway .banjo.m-on { animation-direction: reverse; }
+  @keyframes sway {
+    0%, 50%, 100% { rotate: 0deg; translate: 0 0; animation-timing-function: cubic-bezier(.3, .6, .6, 1); }
+    25% { rotate: 2.1deg; translate: 3% .9%; animation-timing-function: cubic-bezier(.4, 0, .7, .4); }
+    75% { rotate: -2.1deg; translate: -3% .9%; animation-timing-function: cubic-bezier(.4, 0, .7, .4); }
+  }
+
+  /* ---- arrivals ---- */
+  .m-wait { opacity: 0; }
+  .m-slide.m-go { animation: slide .85s cubic-bezier(.2, .9, .3, 1) backwards; }
+  .m-pop.m-go { animation: pop .7s cubic-bezier(.25, 1.5, .45, 1) backwards; }
+  .m-charge.m-go { animation: charge 1.15s linear backwards; }
+  /* then the sway takes over from where they stand */
+  .move-sway .m-slide.m-go.m-on { animation: slide .85s cubic-bezier(.2, .9, .3, 1) backwards, sway 4.8s linear .85s infinite; }
+  .move-sway .m-pop.m-go.m-on { animation: pop .7s cubic-bezier(.25, 1.5, .45, 1) backwards, sway 4.8s linear .7s infinite reverse; animation-direction: normal, reverse; }
+  @keyframes slide { from { translate: 115% 0; rotate: 9deg; } 70% { rotate: -3deg; } }
+  @keyframes pop { from { translate: 0 85%; } }
+  @keyframes charge {
+    0% { translate: -95vw 0; rotate: 7deg; }
+    14% { translate: -74vw -26px; rotate: 1deg; }
+    28% { translate: -53vw 0; rotate: 8deg; }
+    42% { translate: -33vw -24px; rotate: 2deg; }
+    56% { translate: -14vw 0; rotate: 9deg; animation-timing-function: ease-out; }
+    72% { translate: 26px -8px; rotate: 10deg; animation-timing-function: ease-in-out; }
+    86% { translate: -6px 0; rotate: -7deg; animation-timing-function: ease-in-out; }
+    100% { translate: 0 0; rotate: 0deg; }
+  }
+
+  .m-stamp.m-go { animation: stamp .34s linear calc(var(--order) * 45ms) backwards; }
+  @keyframes stamp {
+    0% { opacity: 0; scale: 1.75; rotate: -5deg; animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+    55% { opacity: 1; scale: .95; rotate: 1deg; animation-timing-function: ease-out; }
+    100% { scale: 1; rotate: 0deg; }
+  }
+
+  .m-deal.m-go { animation: deal .5s cubic-bezier(.2, .8, .3, 1) calc(var(--order) * 55ms) backwards; }
+  @keyframes deal { from { opacity: 0; translate: 46vw 90px; rotate: 28deg; } 35% { opacity: 1; } }
+  .song-rows .m-deal.m-go, .setlist .m-deal.m-go { animation-name: deal-row; }
+  @keyframes deal-row { from { opacity: 0; translate: 22vw 30px; rotate: 3deg; } 35% { opacity: 1; } }
+  .move-deal :is(.sleeve, .today) { transition: transform .16s ease-out; }
+
+  /* ---- the mohawk meter ---- */
+  .move-meter .mohawk {
+    position: fixed; z-index: 20; right: 12px; bottom: 12px; display: block; width: 62px; height: 84px; padding: 9px 11px 11px 13px;
+    background: url(/assets/home/btn-1.svg) center / 100% 100% no-repeat; rotate: -3deg;
+    opacity: 0; visibility: hidden; translate: 0 130%; transition: translate .35s cubic-bezier(.25, 1.4, .45, 1), opacity .2s, visibility 0s .35s;
+  }
+  .move-meter .mohawk.is-up { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+  .mohawk img { width: 100%; height: 100%; object-fit: contain; }
+  .mohawk .bars { position: absolute; left: 13px; top: 9px; width: calc(100% - 24px); height: calc(100% - 20px); }
+  @media (min-width: 1400px) { .move-meter .mohawk { right: auto; left: 16px; top: 16px; bottom: auto; translate: 0 -130%; } }
+}
+@media print { .m-wait { opacity: 1 !important; } .mohawk { display: none !important; } }
