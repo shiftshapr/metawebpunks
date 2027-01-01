@@ -1,6 +1,13 @@
 {
  "songs": [
   {
+   "slug": "2027-01-01_look-smile-hand-it-back",
+   "title": "Look, Smile, Hand It Back",
+   "date": "2027-01-01",
+   "pitch": "Clerk Bertrand copies everybody's papers into one groaning wardrobe, even the cat's vaccination card, until it bursts on New Year's Eve and a raï and country hip hop street party chases the town's secrets over the rooftops, shouting a better way to check a paper: look, smile, hand it back!",
+   "cover": true
+  },
+  {
    "slug": "2026-12-31_put-a-person-on",
    "title": "Put a Person On",
    "date": "2026-12-31",
